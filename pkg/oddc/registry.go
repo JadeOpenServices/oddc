@@ -124,6 +124,10 @@ func LoadRegistry(root string) (*Registry, error) {
 		return nil, err
 	}
 
+	if err := registry.validateSecureBoot(); err != nil {
+		return nil, err
+	}
+
 	return registry, nil
 }
 

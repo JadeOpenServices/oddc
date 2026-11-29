@@ -59,6 +59,13 @@ reused for something else. Renaming or removing an ID is a breaking change.
   map is unknown, which you must treat as unprotected. Flag names never
   change meaning. Read your security flags from here instead of keeping a
   per-model copy; see [SECURITY.md](SECURITY.md).
+- `policy.secureBoot` of the resolved model: the Secure Boot enrollment
+  result, `verified` or `failed`, with the evidence record that proves it
+  ([VERIFY.md](VERIFY.md)). Absent means untested. `verified` only means
+  installing with shim worked on this model: it may drop the untested
+  warning and let an unattended install use Secure Boot. It never replaces
+  the live checks of the machine (db, dbx, SBAT, MOK); run them every time.
+  `failed` needs the owner's explicit yes and never goes unattended.
 - The files themselves, described by `schemas/entity.schema.json`,
   `schemas/evidence.schema.json` and `schemas/overlay.schema.json`.
 - In Go, package `github.com/JadeOpenServices/oddc/pkg/oddc`: `LoadRegistry`,

@@ -42,14 +42,16 @@ type Verification struct {
 // Closure is a digest of a model's resolved catalog data: what a
 // deployment of it is built from. Texts written for people (the summary of
 // a policy section or of a quirk) change nothing on the machine and are
-// left out, so writing one needs no new evidence.
+// left out, so writing one needs no new evidence. So is the Secure Boot
+// enrollment result (policy.secureBoot): evidence decides it, and
+// recording it must not make the model's other evidence stale.
 func (r *Registry) Closure(model string) (string, error) {
 	resolved, err := r.ResolveEntity(model)
 	if err != nil {
 		return "", err
 	}
 
-	data, err := json.Marshal(withoutDocumentation(resolved.Resolved))
+	data, err := json.Marshal(closureView(resolved.Resolved))
 	if err != nil {
 		return "", err
 	}
@@ -58,10 +60,10 @@ func (r *Registry) Closure(model string) (string, error) {
 	return "sha256:" + hex.EncodeToString(sum[:]), nil
 }
 
-// withoutDocumentation is the resolved view without the `summary` of each
-// policy section and quirk, the only keys that are text for people and
-// nothing else. The view itself is not changed.
-func withoutDocumentation(resolved map[string]any) map[string]any {
+// closureView is the resolved view without the `summary` of each policy
+// section and quirk, the only keys that are text for people and nothing
+// else, and without policy.secureBoot. The view itself is not changed.
+func closureView(resolved map[string]any) map[string]any {
 	out := make(map[string]any, len(resolved))
 	for key, value := range resolved {
 		out[key] = value
@@ -73,6 +75,9 @@ func withoutDocumentation(resolved map[string]any) map[string]any {
 		}
 		copied := make(map[string]any, len(entries))
 		for name, value := range entries {
+			if section == "policy" && name == secureBootKey {
+				continue
+			}
 			if entry, ok := value.(map[string]any); ok {
 				if _, has := entry["summary"]; has {
 					stripped := make(map[string]any, len(entry))
@@ -87,6 +92,11 @@ func withoutDocumentation(resolved map[string]any) map[string]any {
 			copied[name] = value
 		}
 		out[section] = copied
+		// A policy that held nothing but the enrollment result digests as
+		// if the model had no policy at all.
+		if section == "policy" && len(copied) == 0 && len(entries) == 1 {
+			delete(out, section)
+		}
 	}
 	return out
 }
@@ -189,7 +199,9 @@ func (r *Registry) Verify(model string) (Verification, error) {
 // does not have, which must be "not-exposed", and a component its entity
 // marks as unusable on Linux, which must be "unsupported": present, and
 // not working. Each active security finding the model references, by its
-// path, must be "confirmed": the tester checked that it holds here.
+// path, must be "confirmed": the tester checked that it holds here. The
+// Secure Boot enrollment result (policy.secureBoot) is not among them: the
+// record it names proves it.
 func (r *Registry) Requirements(model string) (map[string]string, error) {
 	resolved, err := r.ResolveEntity(model)
 	if err != nil {
@@ -211,6 +223,11 @@ func (r *Registry) Requirements(model string) (map[string]string, error) {
 	for _, section := range []string{"capabilities", "quirks", "policy"} {
 		values, _ := resolved.Resolved[section].(map[string]any)
 		for key, value := range values {
+			// The enrollment result is proven by the record it names,
+			// not by every hardware-validated record.
+			if section == "policy" && key == secureBootKey {
+				continue
+			}
 			required[section+"."+key] = "pass"
 			if value == false {
 				required[section+"."+key] = "not-exposed"
