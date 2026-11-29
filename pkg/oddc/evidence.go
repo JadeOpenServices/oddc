@@ -165,6 +165,10 @@ func (r *Registry) validateEvidence() error {
 				)
 			}
 
+			if problem := secureBootRecordProblem(evidence); problem != "" {
+				return fmt.Errorf("%s: %s", path, problem)
+			}
+
 			if evidence.Closure != "" && !closureDigest.MatchString(evidence.Closure) {
 				return fmt.Errorf("%s: closure %q is not a sha256 digest", path, evidence.Closure)
 			}

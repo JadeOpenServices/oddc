@@ -153,6 +153,21 @@ func (r *Registry) ResolveModel(
 			}
 		}
 	}
+	// The enrollment result is proven by evidence in the catalog; an
+	// override that sets, changes or removes it would claim a proof the
+	// machine never gave.
+	for _, overlay := range append(append([]Overlay{}, project...), host...) {
+		for _, path := range overridePaths(overlay.Overrides, "") {
+			if path == secureBootPath || strings.HasPrefix(path, secureBootPath+".") {
+				return Resolved{}, fmt.Errorf("override %q touches %s; the enrollment result changes only in the catalog", overlay.ID, secureBootPath)
+			}
+		}
+	}
+	before, _ := Lookup(expanded.Resolved, secureBootPath)
+	after, _ := Lookup(result.Resolved, secureBootPath)
+	if !reflect.DeepEqual(before, after) {
+		return Resolved{}, fmt.Errorf("an override of %s removes or changes %s; the enrollment result changes only in the catalog", modelID, secureBootPath)
+	}
 	if !reflect.DeepEqual(findings, Findings(result.Resolved)) {
 		return Resolved{}, fmt.Errorf("an override of %s removes or changes a security finding; findings change only in the catalog", modelID)
 	}

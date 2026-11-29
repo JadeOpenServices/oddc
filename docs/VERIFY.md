@@ -41,6 +41,9 @@ One result per part of the resolved model, named by its path:
   as `security.thunderboltDma`: `confirmed`, the finding holds on this
   machine (its `check` shows it). See [SECURITY.md](SECURITY.md).
 
+`policy.secureBoot` is not on this list. It is the model's Secure Boot
+enrollment result, and the one record it names proves it (see below).
+
 Every one of them is `pass` unless named otherwise above. You do not have
 to look them up: `oddc evidence record --status hardware-validated` lists
 each one missing and writes nothing until none is.
@@ -75,5 +78,19 @@ each one missing and writes nothing until none is.
 If anything fails, record what was tested with `--status detected` and the
 failing results, and fix the catalog before trying again. Any later change
 to the model's closure makes it `changed`, and it must be proven again.
-The one exception is text for people: the `summary` of a policy section or
-a quirk changes nothing on the machine and is not part of the closure.
+Text for people is not part of the closure: the `summary` of a policy
+section or a quirk changes nothing on the machine. Neither is
+`policy.secureBoot`, so recording it does not make other evidence stale.
+
+## The Secure Boot enrollment result
+
+`policy.secureBoot` in the model's own file is `{"status": "verified",
+"evidence": ID}` or `{"status": "failed", "evidence": ID}`. A model without
+it is untested. `ID` is a record of the same model with the result
+`policy.secureBoot` set to `pass` (for `verified`) or `fail` (for
+`failed`). A `verified` record must be `runtime-verified` or
+`hardware-validated`. The record's `environment` names what the result
+depends on: `bios`, `os`, `oddc` and `shimSigner`, the `sha256:` digest of
+the CA certificate that signed the shim the machine booted. Validation
+refuses anything else, an entry that comes through a reference, and any
+overlay that sets, changes or removes it.
