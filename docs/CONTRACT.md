@@ -66,6 +66,9 @@ reused for something else. Renaming or removing an ID is a breaking change.
   warning and let an unattended install use Secure Boot. It never replaces
   the live checks of the machine (db, dbx, SBAT, MOK); run them every time.
   `failed` needs the owner's explicit yes and never goes unattended.
+  The result comes from `oddc evidence secureboot` on the installed
+  machine; it needs a kernel with the lockdown LSM, booted with
+  `lockdown=integrity` or stricter.
 - The files themselves, described by `schemas/entity.schema.json`,
   `schemas/evidence.schema.json` and `schemas/overlay.schema.json`.
 - In Go, package `github.com/JadeOpenServices/oddc/pkg/oddc`: `LoadRegistry`,
