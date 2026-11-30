@@ -43,7 +43,7 @@ func newSecureBootRun(t *testing.T) secureBootRun {
 	run.args = []string{
 		"evidence", "secureboot", "--root", workspace, "--sys", sys, "--deployment", deployment,
 		"--date", run.date, "--os", "NixOS 26.05", "--mok-cert", keyFile, "--shim-signer", shimSigner,
-		"--efivars", run.boot.EFIVars, "--securityfs", run.boot.SecurityFS,
+		"--efivars", run.boot.EFIVars,
 	}
 
 	return run
@@ -114,7 +114,7 @@ func TestEvidenceSecureBootRecordsPass(t *testing.T) {
 	run := newSecureBootRun(t)
 
 	out := stdout(t, func() error { return contribute.RunEvidence(run.args) })
-	for _, line := range []string{"pass  secureBoot.firmware", "pass  secureBoot.lockdown", "policy.secureBoot: pass"} {
+	for _, line := range []string{"pass  secureBoot.firmware", "pass  secureBoot.key", "policy.secureBoot: pass"} {
 		if !strings.Contains(out, line) {
 			t.Errorf("output %q, want %q", out, line)
 		}
@@ -122,11 +122,16 @@ func TestEvidenceSecureBootRecordsPass(t *testing.T) {
 
 	record := run.record(t)
 	for _, name := range []string{
-		oddc.SecureBootStepFirmware, oddc.SecureBootStepShim, oddc.SecureBootStepKey,
-		oddc.SecureBootStepLockdown, "policy.secureBoot",
+		oddc.SecureBootStepFirmware, oddc.SecureBootStepShim, oddc.SecureBootStepKey, "policy.secureBoot",
 	} {
 		if record.Results[name] != "pass" {
 			t.Errorf("result %s = %v, want pass", name, record.Results[name])
+		}
+	}
+	for name := range record.Results {
+		if strings.HasPrefix(name, "secureBoot.") && name != oddc.SecureBootStepFirmware &&
+			name != oddc.SecureBootStepShim && name != oddc.SecureBootStepKey {
+			t.Errorf("result %s is not a step of the enrollment test", name)
 		}
 	}
 	if record.Status != "runtime-verified" || record.Environment["shimSigner"] != shimSigner ||
@@ -147,15 +152,16 @@ func TestEvidenceSecureBootRecordsPass(t *testing.T) {
 // failed; the reason is printed, not recorded.
 func TestEvidenceSecureBootRecordsFail(t *testing.T) {
 	run := newSecureBootRun(t)
-	fixture.Write(t, filepath.Join(run.boot.SecurityFS, "lockdown"), []byte("[none] integrity confidentiality\n"))
+	fixture.EFIVariable(t, run.boot.EFIVars, "MokListRT", fixture.ShimGUID, fixture.RuntimeVolatile,
+		fixture.SignatureLists(t, fixture.Certificate(t, "microsoft-uefi-ca-2011")))
 
 	out := stdout(t, func() error { return contribute.RunEvidence(run.args) })
-	if !strings.Contains(out, "fail  secureBoot.lockdown: ") || !strings.Contains(out, "policy.secureBoot: fail") {
+	if !strings.Contains(out, "fail  secureBoot.key: ") || !strings.Contains(out, "policy.secureBoot: fail") {
 		t.Errorf("output %q", out)
 	}
 
 	record := run.record(t)
-	if record.Results[oddc.SecureBootStepLockdown] != "fail" || record.Results["policy.secureBoot"] != "fail" ||
+	if record.Results[oddc.SecureBootStepKey] != "fail" || record.Results["policy.secureBoot"] != "fail" ||
 		record.Results[oddc.SecureBootStepFirmware] != "pass" {
 		t.Errorf("results %v", record.Results)
 	}
@@ -163,7 +169,7 @@ func TestEvidenceSecureBootRecordsFail(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.Contains(string(data), "lockdown=integrity") {
+	if strings.Contains(string(data), "mokutil") {
 		t.Errorf("the reason went into the record: %s", data)
 	}
 

@@ -91,23 +91,20 @@ func EFIVariable(t *testing.T, efivars, name, guid string, attributes uint32, da
 	Write(t, filepath.Join(efivars, name+"-"+guid), append(content, data...))
 }
 
-// ShimBoot is a machine's efivarfs and securityfs directories.
+// ShimBoot is a machine's efivarfs directory.
 type ShimBoot struct {
-	EFIVars, SecurityFS string
+	EFIVars string
 }
 
 // BootedWithShim lays out what a machine shows after firmware with
-// Secure Boot on started shim whose key list holds keys, and a kernel
-// booted with lockdown=integrity.
+// Secure Boot on started shim whose key list holds keys.
 func BootedWithShim(t *testing.T, keys ...[]byte) ShimBoot {
 	t.Helper()
 
-	boot := ShimBoot{EFIVars: t.TempDir(), SecurityFS: t.TempDir()}
+	boot := ShimBoot{EFIVars: t.TempDir()}
 	EFIVariable(t, boot.EFIVars, "SecureBoot", GlobalGUID, RuntimeVolatile, []byte{1})
 	EFIVariable(t, boot.EFIVars, "SetupMode", GlobalGUID, RuntimeVolatile, []byte{0})
 	EFIVariable(t, boot.EFIVars, "MokListRT", ShimGUID, RuntimeVolatile, SignatureLists(t, keys...))
-	Write(t, filepath.Join(boot.SecurityFS, "lsm"), []byte("capability,lockdown,landlock,yama,bpf"))
-	Write(t, filepath.Join(boot.SecurityFS, "lockdown"), []byte("none [integrity] confidentiality\n"))
 
 	return boot
 }

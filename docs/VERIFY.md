@@ -102,18 +102,18 @@ reboot into the installed system, and run as yourself (no root needed):
       --shim-signer sha256:<digest of the CA that signed shim>
 
 `--mok-cert` is the certificate you enrolled, DER or PEM. The command reads
-`/sys/firmware/efi/efivars` and `/sys/kernel/security` (`--efivars`,
-`--securityfs`) and checks four steps, each one a result in the record:
+`/sys/firmware/efi/efivars` (`--efivars`) and checks three steps, each one
+a result in the record:
 
 - `secureBoot.firmware`: `SecureBoot` is 1 and `SetupMode` is 0.
 - `secureBoot.shim`: shim started and left `MokListRT` with its runtime
   attributes, and its own validation is on (`MokSBStateRT` absent or 0).
 - `secureBoot.key`: `MokListRT` (and `MokListRT1`, ...) holds the key.
-- `secureBoot.lockdown`: the kernel runs with lockdown `integrity` or
-  `confidentiality`. Without the lockdown LSM
-  (`CONFIG_SECURITY_LOCKDOWN_LSM`) or `lockdown=integrity`, this fails.
 
-`policy.secureBoot` is `pass` only when all four pass. A failed step prints
+Kernel lockdown is not a step: it is a setting of the operating system,
+and its check belongs to the consumer.
+
+`policy.secureBoot` is `pass` only when all three pass. A failed step prints
 why; the reason is not recorded. The record is `runtime-verified` by default
 and takes the other `evidence record` flags. Then set the model's
 `policy.secureBoot` entry to the record's ID: `verified` for a `pass`,

@@ -15,7 +15,7 @@ import (
 )
 
 // stepResults maps each step to its result, and fails the test unless
-// every step ran.
+// exactly the enrollment steps ran.
 func stepResults(t *testing.T, steps []SecureBootStep) map[string]SecureBootStep {
 	t.Helper()
 
@@ -23,10 +23,13 @@ func stepResults(t *testing.T, steps []SecureBootStep) map[string]SecureBootStep
 	for _, step := range steps {
 		got[step.Name] = step
 	}
-	for _, name := range []string{SecureBootStepFirmware, SecureBootStepShim, SecureBootStepKey, SecureBootStepLockdown} {
+	for _, name := range []string{SecureBootStepFirmware, SecureBootStepShim, SecureBootStepKey} {
 		if _, ran := got[name]; !ran {
 			t.Fatalf("step %s did not run: %+v", name, steps)
 		}
+	}
+	if len(got) != 3 {
+		t.Fatalf("steps beyond firmware, shim and key: %+v", steps)
 	}
 
 	return got
@@ -43,7 +46,7 @@ func TestSecureBootEnrollmentPasses(t *testing.T) {
 		"only key":    fixture.BootedWithShim(t, key),
 		"second list": fixture.BootedWithShim(t, other, key),
 	} {
-		steps, err := CheckSecureBootEnrollment(boot.EFIVars, boot.SecurityFS, key)
+		steps, err := CheckSecureBootEnrollment(boot.EFIVars, key)
 		if err != nil {
 			t.Fatalf("%s: %v", name, err)
 		}
@@ -60,7 +63,7 @@ func TestSecureBootEnrollmentPasses(t *testing.T) {
 	// shim splits a long list into MokListRT, MokListRT1, ...
 	boot := fixture.BootedWithShim(t, other)
 	fixture.EFIVariable(t, boot.EFIVars, "MokListRT1", fixture.ShimGUID, fixture.RuntimeVolatile, fixture.SignatureLists(t, key))
-	steps, err := CheckSecureBootEnrollment(boot.EFIVars, boot.SecurityFS, key)
+	steps, err := CheckSecureBootEnrollment(boot.EFIVars, key)
 	if err != nil || SecureBootResult(steps) != "pass" {
 		t.Errorf("split list: %+v %v", steps, err)
 	}
@@ -109,17 +112,11 @@ func TestSecureBootEnrollmentFails(t *testing.T) {
 			fixture.EFIVariable(t, boot.EFIVars, "MokListRT", fixture.ShimGUID, fixture.RuntimeVolatile, fixture.SignatureLists(t, other))
 			fixture.EFIVariable(t, boot.EFIVars, "MokListRT1", fixture.ShimGUID, fixture.RuntimeVolatile|fixture.NonVolatile, fixture.SignatureLists(t, key))
 		}, []string{SecureBootStepKey}, "MokListRT1 has attributes"},
-		{"lockdown none", func(t *testing.T, boot fixture.ShimBoot) {
-			fixture.Write(t, filepath.Join(boot.SecurityFS, "lockdown"), []byte("[none] integrity confidentiality\n"))
-		}, []string{SecureBootStepLockdown}, "lockdown=integrity"},
-		{"no lockdown LSM", func(t *testing.T, boot fixture.ShimBoot) {
-			remove(t, filepath.Join(boot.SecurityFS, "lockdown"))
-		}, []string{SecureBootStepLockdown}, "CONFIG_SECURITY_LOCKDOWN_LSM"},
 	} {
 		boot := fixture.BootedWithShim(t, key)
 		c.break_(t, boot)
 
-		steps, err := CheckSecureBootEnrollment(boot.EFIVars, boot.SecurityFS, key)
+		steps, err := CheckSecureBootEnrollment(boot.EFIVars, key)
 		if err != nil {
 			t.Fatalf("%s: %v", c.name, err)
 		}
@@ -163,10 +160,6 @@ func TestSecureBootEnrollmentCannotRun(t *testing.T) {
 			boot.EFIVars = filepath.Join(boot.EFIVars, "missing")
 			return boot
 		}, "no efivarfs"},
-		{"securityfs not mounted", func(t *testing.T, boot fixture.ShimBoot) fixture.ShimBoot {
-			remove(t, filepath.Join(boot.SecurityFS, "lsm"))
-			return boot
-		}, "no securityfs"},
 		// A FIFO would block a plain read forever.
 		{"FIFO", func(t *testing.T, boot fixture.ShimBoot) fixture.ShimBoot {
 			remove(t, mokList(boot))
@@ -199,7 +192,7 @@ func TestSecureBootEnrollmentCannotRun(t *testing.T) {
 		var steps []SecureBootStep
 		var err error
 		go func() {
-			steps, err = CheckSecureBootEnrollment(boot.EFIVars, boot.SecurityFS, key)
+			steps, err = CheckSecureBootEnrollment(boot.EFIVars, key)
 			close(done)
 		}()
 		select {
