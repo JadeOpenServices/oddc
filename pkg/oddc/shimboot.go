@@ -11,7 +11,6 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
-	"strings"
 	"syscall"
 )
 
@@ -30,8 +29,10 @@ import (
 //     bit. A volatile variable cannot be created after ExitBootServices
 //     (UEFI 2.10 §8.2), so one with these attributes was made before the
 //     kernel ran, by shim, this boot.
-//   - /sys/kernel/security/lockdown (security/lockdown/lockdown.c), as
-//     "none [integrity] confidentiality".
+//
+// Kernel lockdown is not checked: it is a setting of the operating
+// system, not of the model, and a kernel without it says nothing about
+// the firmware or shim.
 //
 // mokutil, the kernel's platform keyring and fwupd read the same variables.
 
@@ -57,7 +58,6 @@ const (
 	SecureBootStepFirmware = "secureBoot.firmware"
 	SecureBootStepShim     = "secureBoot.shim"
 	SecureBootStepKey      = "secureBoot.key"
-	SecureBootStepLockdown = "secureBoot.lockdown"
 )
 
 // SecureBootStep is one step of the enrollment test: pass or fail, and
@@ -164,19 +164,14 @@ func efiGUID(b []byte) string {
 }
 
 // CheckSecureBootEnrollment runs the steps of the enrollment test against
-// an efivarfs directory and a securityfs directory: Secure Boot is on
-// and out of setup mode, shim started this boot and checks signatures,
-// its key list holds key (a DER certificate), and the kernel is locked
-// down. Every step runs; each either passes or fails with a reason. An
+// an efivarfs directory: Secure Boot is on and out of setup mode, shim
+// started this boot and checks signatures, and its key list holds key (a
+// DER certificate). Every step runs; each either passes or fails with a reason. An
 // error means the test could not run here at all, and nothing must be
 // recorded for it.
-func CheckSecureBootEnrollment(efivars, securityfs string, key []byte) ([]SecureBootStep, error) {
+func CheckSecureBootEnrollment(efivars string, key []byte) ([]SecureBootStep, error) {
 	if info, err := os.Stat(efivars); err != nil || !info.IsDir() {
 		return nil, fmt.Errorf("no efivarfs at %s: the machine did not start through UEFI, or efivarfs is not mounted", efivars)
-	}
-	// securityfs always has lsm when it is mounted (kernel 4.15 and later).
-	if _, err := os.Stat(filepath.Join(securityfs, "lsm")); err != nil {
-		return nil, fmt.Errorf("no securityfs at %s: mount it (mount -t securityfs securityfs %s) and run again", securityfs, securityfs)
 	}
 
 	var steps []SecureBootStep
@@ -187,7 +182,6 @@ func CheckSecureBootEnrollment(efivars, securityfs string, key []byte) ([]Secure
 		{SecureBootStepFirmware, func() (string, error) { return firmwareSecureBoot(efivars) }},
 		{SecureBootStepShim, func() (string, error) { return shimStarted(efivars) }},
 		{SecureBootStepKey, func() (string, error) { return shimHoldsKey(efivars, key) }},
-		{SecureBootStepLockdown, func() (string, error) { return kernelLockdown(securityfs) }},
 	} {
 		problem, err := check.run()
 		if err != nil {
@@ -308,25 +302,4 @@ func shimHoldsKey(efivars string, key []byte) (string, error) {
 		}
 	}
 	return "MokListRT does not hold the key; enroll it with mokutil --import and confirm it in MokManager at the next start", nil
-}
-
-func kernelLockdown(securityfs string) (string, error) {
-	data, err := os.ReadFile(filepath.Join(securityfs, "lockdown"))
-	if errors.Is(err, fs.ErrNotExist) {
-		return "the kernel has no lockdown support (CONFIG_SECURITY_LOCKDOWN_LSM); build it in and boot with lockdown=integrity", nil
-	}
-	if err != nil {
-		return "", err
-	}
-	for _, mode := range strings.Fields(string(data)) {
-		if strings.HasPrefix(mode, "[") && strings.HasSuffix(mode, "]") {
-			switch active := strings.Trim(mode, "[]"); active {
-			case "integrity", "confidentiality":
-				return "", nil
-			default:
-				return fmt.Sprintf("kernel lockdown is %s; boot with lockdown=integrity", active), nil
-			}
-		}
-	}
-	return fmt.Sprintf("lockdown reads %q, with no active mode", strings.TrimSpace(string(data))), nil
 }

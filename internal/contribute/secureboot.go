@@ -18,14 +18,14 @@ var shimSignerDigest = regexp.MustCompile(`^sha256:[0-9a-f]{64}$`)
 
 // runSecureBootEvidence runs the Secure Boot enrollment test on the
 // booted machine and records its steps and the policy.secureBoot result.
-// It reads efivarfs and securityfs as the calling user and writes only
+// It reads efivarfs as the calling user and writes only
 // the workspace. The key and anything derived from it stay out of the
 // record; the reasons for a failed step are printed, not recorded.
 func runSecureBootEvidence(args []string) error {
 	certificate := cli.Value(args, "--mok-cert", "")
 	signer := cli.Value(args, "--shim-signer", "")
 	if certificate == "" || signer == "" {
-		return errors.New("usage: oddc evidence secureboot --mok-cert FILE --shim-signer sha256:HEX [--efivars DIR] [--securityfs DIR] [record flags]")
+		return errors.New("usage: oddc evidence secureboot --mok-cert FILE --shim-signer sha256:HEX [--efivars DIR] [record flags]")
 	}
 	if !shimSignerDigest.MatchString(signer) {
 		return fmt.Errorf("--shim-signer %q is not sha256: and 64 lowercase hex digits", signer)
@@ -35,11 +35,7 @@ func runSecureBootEvidence(args []string) error {
 		return err
 	}
 
-	steps, err := oddc.CheckSecureBootEnrollment(
-		cli.Value(args, "--efivars", "/sys/firmware/efi/efivars"),
-		cli.Value(args, "--securityfs", "/sys/kernel/security"),
-		key,
-	)
+	steps, err := oddc.CheckSecureBootEnrollment(cli.Value(args, "--efivars", "/sys/firmware/efi/efivars"), key)
 	if err != nil {
 		return fmt.Errorf("the Secure Boot test cannot run here, nothing recorded: %w", err)
 	}
