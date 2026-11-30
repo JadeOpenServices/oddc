@@ -79,10 +79,21 @@ func kernelRelease() string {
 // RunEvidence records a new evidence file for this machine's model, or
 // --device, in the workspace. Records are only ever added.
 func RunEvidence(args []string) error {
+	if len(args) >= 2 && args[1] == "secureboot" {
+		return runSecureBootEvidence(args)
+	}
 	if len(args) < 2 || args[1] != "record" {
-		return errors.New("usage: oddc evidence record [--device ID] [--result NAME=STATUS]... [--status STATUS] [--bios VERSION] [--deployment DIR]")
+		return errors.New("usage: oddc evidence record [--device ID] [--result NAME=STATUS]... [--status STATUS] [--bios VERSION] [--deployment DIR]\n" +
+			"       oddc evidence secureboot --mok-cert FILE --shim-signer sha256:HEX [record flags]")
 	}
 
+	return recordEvidence(args, nil, nil, "detected")
+}
+
+// recordEvidence writes the record: measured results and environment
+// fields from the caller, then what args add. args may not replace a
+// measured result.
+func recordEvidence(args []string, measured, measuredEnvironment map[string]any, defaultStatus string) error {
 	root, registry, err := loadWorkspace(args)
 	if err != nil {
 		return err
@@ -107,10 +118,16 @@ func RunEvidence(args []string) error {
 	if classification.Result == oddc.ResultMatched && classification.Model == device {
 		results["identity"] = "pass"
 	}
+	for name, result := range measured {
+		results[name] = result
+	}
 	for _, result := range cli.Values(args, "--result") {
 		name, status, ok := strings.Cut(result, "=")
 		if !ok {
 			return fmt.Errorf("--result %q is not NAME=STATUS", result)
+		}
+		if _, has := measured[name]; has {
+			return fmt.Errorf("--result %s: this command measures it", name)
 		}
 		results[name] = status
 	}
@@ -118,12 +135,15 @@ func RunEvidence(args []string) error {
 		return errors.New("nothing to record; add --result NAME=STATUS")
 	}
 
-	status := cli.Value(args, "--status", "detected")
+	status := cli.Value(args, "--status", defaultStatus)
 	if !slices.Contains(evidenceStatuses, status) {
 		return fmt.Errorf("--status %q is not one of %s", status, strings.Join(evidenceStatuses, ", "))
 	}
 
 	environment := map[string]any{}
+	for field, value := range measuredEnvironment {
+		environment[field] = value
+	}
 	if name := cli.Value(args, "--os", osName()); name != "" {
 		environment["os"] = name
 	}

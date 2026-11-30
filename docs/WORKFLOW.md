@@ -234,6 +234,7 @@ For contributors:
     oddc workspace --branch verify/<vendor>/<model>   # follow a model's verify branch instead
     oddc scaffold                # draft a model entity for this machine
     oddc evidence record         # add an evidence record for this machine
+    oddc evidence secureboot --mok-cert FILE --shim-signer sha256:HEX  # test and record the Secure Boot enrollment (see VERIFY.md)
     oddc quirk enable QUIRK      # adopt a shared quirk for this machine's model
     oddc quirk share             # merge quirk entities that hold the same data
     oddc contribute              # check the changes and open a pull request
