@@ -3,10 +3,11 @@
 name: pr-rules
 # pull_request_target runs this repository's own workflow with a token that
 # may edit the pull request and create its verify/<model> branch. It checks
-# out the base, never the pull request.
+# out the base, never the pull request. Actions are pinned by commit, and
+# the checkout keeps no token: only the script's own step gets one.
 on:
   pull_request_target:
-    types: [opened, reopened, edited, synchronize]
+    types: [opened, reopened, edited, synchronize, closed]
 permissions:
   contents: write
   pull-requests: write
@@ -14,11 +15,15 @@ jobs:
   rules:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
+          ACTION: ${{ github.event.action }}
+          MERGED: ${{ github.event.pull_request.merged }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
           ASSOCIATION: ${{ github.event.pull_request.author_association }}
           BASE: ${{ github.event.pull_request.base.ref }}

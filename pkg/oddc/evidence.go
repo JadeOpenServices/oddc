@@ -38,6 +38,10 @@ var driverName = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$`)
 // closureDigest is a Closure.
 var closureDigest = regexp.MustCompile(`^sha256:[0-9a-f]{64}$`)
 
+// evidenceName is the file name oddc evidence record gives a record:
+// the day it was observed, then -2, -3 for later records of that day.
+var evidenceName = regexp.MustCompile(`^([0-9]{4}-[0-9]{2}-[0-9]{2})(-[0-9]+)?\.json$`)
+
 // ComponentDrivers names the drivers bound, as ReadDrivers lists them, to
 // each component of a model that is present.
 func (r *Registry) ComponentDrivers(model string, bound map[string]map[string][]string) (map[string][]string, error) {
@@ -153,6 +157,19 @@ func (r *Registry) validateEvidence() error {
 					path,
 					evidence.DeviceID,
 					filepath.Join(root, filepath.FromSlash(evidence.DeviceID)),
+				)
+			}
+
+			// The file is named for the day it records. Nothing else may
+			// stand in the name: it ends up in URLs (the pull request
+			// rules read each record through the GitHub API by its path).
+			if name := evidenceName.FindStringSubmatch(filepath.Base(path)); name == nil || name[1] != evidence.ObservedAt {
+				return fmt.Errorf(
+					"%s observed on %q must be named %s.json, or %s-2.json and on for later records of that day",
+					path,
+					evidence.ObservedAt,
+					evidence.ObservedAt,
+					evidence.ObservedAt,
 				)
 			}
 
