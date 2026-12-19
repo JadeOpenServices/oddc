@@ -2,15 +2,41 @@
   "$schema": "../../../../schemas/entity.schema.json",
   "apiVersion": "oddc.openjade.de/v2",
   "data": {
-    "bus": "edid", "deviceId": "auo:103d", "interface": "eDP", "refreshHz": 60,
-    "resolution": { "height": 1080, "width": 1920 },
-    "size": { "heightMm": 170, "widthMm": 310 },
-    "model": { "name": "B140HAK01.0" },
-    "vendor": { "name": "AU Optronics" }
+    "bus": "edid",
+    "deviceId": "auo:103d",
+    "interface": "eDP",
+    "model": {
+      "name": "B140HAK01.0"
+    },
+    "refreshHz": 60,
+    "resolution": {
+      "height": 1080,
+      "width": 1920
+    },
+    "selfRefresh": "none",
+    "size": {
+      "heightMm": 170,
+      "widthMm": 310
+    },
+    "vendor": {
+      "name": "AU Optronics"
+    }
   },
   "kind": "DisplayComponent",
-  "metadata": { "id": "display/auo/103d", "name": "AUO B140HAK01.0 14\" 1920x1080 touch panel" },
+  "metadata": {
+    "id": "display/auo/103d",
+    "name": "AUO B140HAK01.0 14\" 1920x1080 touch panel"
+  },
   "sources": {
-    "edid20261219": { "observedAt": "2026-12-19", "reason": "EDID of the ThinkPad T480s built-in panel (eDP-1 on i915): manufacturer AUO, product 0x103D, panel name B140HAK01.0, native 1920x1080, image size 310 x 170 mm.", "type": "validation" }
+    "edid20261219": {
+      "observedAt": "2026-12-19",
+      "reason": "EDID of the ThinkPad T480s built-in panel (eDP-1 on i915): manufacturer AUO, product 0x103D, panel name B140HAK01.0, native 1920x1080, image size 310 x 170 mm.",
+      "type": "validation"
+    },
+    "psr20261220": {
+      "observedAt": "2026-12-20",
+      "reason": "i915 debugfs eDP-1 i915_psr_status on the T480s: \"Sink support: PSR = no, Panel Replay = no\". The panel offers no self refresh.",
+      "type": "validation"
+    }
   }
 }

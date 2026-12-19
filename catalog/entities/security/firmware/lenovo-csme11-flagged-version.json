@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../schemas/entity.schema.json",
+  "apiVersion": "oddc.openjade.de/v2",
+  "kind": "Security",
+  "metadata": {
+    "id": "security/firmware/lenovo-csme11-flagged-version",
+    "name": "Lenovo Intel ME firmware with known flaws"
+  },
+  "data": {
+    "summary": "The Intel Management Engine firmware on this machine has known security flaws. Lenovo offers a newer version through firmware updates; until it is installed, install software only from sources you trust.",
+    "severity": "medium",
+    "status": "open",
+    "reported": "2026-12-20",
+    "modified": "2026-12-20",
+    "details": {
+      "what": "The Converged Security and Management Engine (Intel ME, CSME 11) runs version 11.8.60.3561, which fwupd marks as affected by the CSME vulnerabilities it tracks (Mei.Version not-valid).",
+      "attack": "Depending on the flaw, a local administrator or someone with physical access can run code inside the ME, which sits below the operating system and can reach memory and the network.",
+      "fix": "Lenovo publishes a newer ME firmware on LVFS (com.lenovo.ThinkPadN22RN.firmware, 184.96.4657); install it with fwupdmgr update. It cannot be installed while the firmware setting 'BIOS updating by end users' is disabled, which needs the supervisor password to change. Whether that version clears fwupd's Mei.Version check is not yet measured.",
+      "check": "fwupdmgr security: Mei.Version not-valid; fwupdmgr get-devices shows the Intel Management Engine version",
+      "references": "fwupd HSI org.fwupd.hsi.Mei.Version (https://fwupd.github.io/libfwupdplugin/hsi.html); LVFS (https://fwupd.org/lvfs/devices/com.lenovo.ThinkPadN22RN.firmware); Intel security advisories (https://www.intel.com/content/www/us/en/security-center/default.html)"
+    },
+    "fwupdHsi": {
+      "meiVersion": "org.fwupd.hsi.Mei.Version"
+    },
+    "flags": {
+      "managementFirmwareCurrent": false
+    }
+  },
+  "sources": {
+    "thinkpadT480sFwupd": {
+      "type": "validation",
+      "observedAt": "2026-12-20",
+      "reason": "fwupd 2.1.4 on the ThinkPad T480s 20L7S2BC00, BIOS N22ET83W 1.60: Intel Management Engine 11.8.60.3561 (fwupd version 184.60.3561), Mei.Version not-valid; csme11 manufacturing mode and override locked. No AMT: the i7-8550U is not vPro, only HECI #1 (8086:9d3a) is present and fwupd lists no AMT device. Intel Boot Guard enabled with OTP, ACM, verified boot and error policy valid, so the boot-chain finding of other models does not apply."
+    }
+  }
+}

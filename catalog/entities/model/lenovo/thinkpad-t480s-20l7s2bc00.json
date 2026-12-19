@@ -3,7 +3,11 @@
   "apiVersion": "oddc.openjade.de/v2",
   "data": {
     "capabilities": {
-      "chargeThresholds": true
+      "chargeThresholds": true,
+      "embeddedController": "acpi-ec",
+      "platformProfiles": false,
+      "tabletModeSwitch": false,
+      "usb4": false
     },
     "class": {
       "ref": "class/laptop"
@@ -98,6 +102,18 @@
               "port": 9
             }
           }
+        },
+        "smartCard": {
+          "primary": {
+            "attachment": "internal",
+            "ref": "smartcard/alcor/9540",
+            "usbPort": {
+              "connectType": "hardwired",
+              "controller": "hardware.usb.controller",
+              "hub": "usb2",
+              "port": 3
+            }
+          }
         }
       },
       "storage": {
@@ -140,6 +156,9 @@
       }
     },
     "security": {
+      "intelMe": {
+        "ref": "security/firmware/lenovo-csme11-flagged-version"
+      },
       "thunderboltDma": {
         "ref": "security/thunderbolt/no-kernel-dma-protection"
       }
@@ -164,9 +183,19 @@
     "name": "Lenovo ThinkPad T480s (20L7S2BC00)"
   },
   "sources": {
+    "capabilities20261220": {
+      "observedAt": "2026-12-20",
+      "reason": "On the T480s: no input device reports SW_TABLET_MODE (a clamshell, no tablet mode); /sys/firmware/acpi/platform_profile is absent (thinkpad_acpi offers no platform profiles on this firmware); the Thunderbolt host router 0-0 reports generation 3 (Thunderbolt 3, not USB4). Sleep: /sys/power/mem_sleep defaults to deep, so no mem_sleep parameter is needed.",
+      "type": "validation"
+    },
     "chargeThresholds20261219": {
       "observedAt": "2026-12-19",
       "reason": "thinkpad_acpi exposes charge_control_start_threshold and charge_control_end_threshold on BAT0 (read 0 and 100). Writes not yet tested.",
+      "type": "validation"
+    },
+    "embeddedController20261220": {
+      "observedAt": "2026-12-20",
+      "reason": "On the T480s the embedded controller is ACPI device PNP0C09 (\\_SB_.PCI0.LPCB.EC__), bound to the kernel acpi-ec driver; ThinkPad extras (fan, hotkeys, battery thresholds) come through thinkpad_acpi 0.26 on LEN0268. No cros_ec.",
       "type": "validation"
     },
     "lenovoFirmwareLvfs": {
@@ -175,7 +204,7 @@
     },
     "notInCatalog": {
       "observedAt": "2026-12-19",
-      "reason": "Present but without an entity kind in ODDC: Intel I219-V Ethernet 8086:15d8 (e1000e), Intel XMM7360 LTE modem 8086:7360 (iosm), Alcor AU9540 smart card reader 058f:9540 (CCID, no kernel driver), Elan PS/2 touchpad and TrackPoint, ThinkPad keyboard (AT). The NVMe SSD is a replaceable part and not recorded.",
+      "reason": "Present but without an entity kind in ODDC: Intel I219-V Ethernet 8086:15d8 (e1000e), Intel XMM7360 LTE modem 8086:7360 (iosm), Elan PS/2 touchpad and TrackPoint, ThinkPad keyboard (AT). The NVMe SSD is a replaceable part and not recorded.",
       "type": "validation"
     },
     "thunderboltDma20261219": {
@@ -185,8 +214,13 @@
     },
     "usbPorts20261219": {
       "observedAt": "2026-12-19",
-      "reason": "On the T480s (BIOS N22ET83W 1.60) the camera, fingerprint reader, touchscreen, Bluetooth and SD card reader sit on fixed ports of the Sunrise Point-LP xHCI (usb2 ports 7-10, usb3 port 3; sysfs removable=fixed). ACPI connect_type reads `not used` on all five ports. They are recorded as hardwired; a port with a fixed internal device counts as hardwired.",
+      "reason": "On the T480s (BIOS N22ET83W 1.60) six built-in devices sit on fixed ports of the Sunrise Point-LP xHCI (sysfs removable=fixed): smart card reader usb2 port 3, Bluetooth usb2 port 7, camera usb2 port 8, fingerprint reader usb2 port 9, touchscreen usb2 port 10, SD card reader usb3 port 3. ACPI connect_type reads `not used` on all six ports. They are recorded as hardwired; a port with a fixed internal device counts as hardwired. The smart card reader was added on 2026-12-20.",
       "type": "validation"
+    },
+    "thermal": {
+      "observedAt": "2026-12-20",
+      "type": "validation",
+      "reason": "Measured on the machine under 8x stress-ng matrixprod for 300 s on AC. Without a DPTF daemon the firmware sets the MMIO RAPL PL1 to 15 W (28 s window, MSR PL1/PL2 44 W) and the EC drives the fan on its own curve: package 69 C average (73 C max) at about 13 W and 2.3 GHz, fan about 3500 rpm, after a 20 s burst to 81 C at 23 W. With thermald 2.5.11 --adaptive the firmware PPCC table (TCPU PL1 4.5-44 W) let it raise the MMIO PL1 to 44 W and the MSR PL1 to 200 W, and the empty PSVT gave it nothing to hold the package back with: 93 C average (98 C max, at TjMax) at about 22 W and 2.8 GHz, fan about 4200 rpm, with the package thermal throttle count rising by about 11500 against 835. The firmware already enforces its limits, so no thermal daemon; fan control stays with the EC."
     }
   }
 }

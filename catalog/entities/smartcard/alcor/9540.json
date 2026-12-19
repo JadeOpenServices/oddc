@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../../schemas/entity.schema.json",
+  "apiVersion": "oddc.openjade.de/v2",
+  "data": {
+    "bus": "usb",
+    "deviceId": "058f:9540",
+    "model": {
+      "name": "AU9540"
+    },
+    "usbIdentity": {
+      "serial": "none"
+    },
+    "vendor": {
+      "name": "Alcor Micro"
+    }
+  },
+  "kind": "SmartCardReaderComponent",
+  "metadata": {
+    "id": "smartcard/alcor/9540",
+    "name": "Alcor AU9540 smart card reader"
+  },
+  "sources": {
+    "t480s20261220": {
+      "observedAt": "2026-12-20",
+      "reason": "USB 058f:9540 \"EMV Smartcard Reader\" on the T480s, fixed port usb2 3 of the Sunrise Point-LP xHCI (sysfs removable=fixed). A CCID device: no kernel driver binds it; user space (pcscd with the ccid driver) talks to it. Its USB device descriptor has no serial string.",
+      "type": "validation"
+    }
+  }
+}
