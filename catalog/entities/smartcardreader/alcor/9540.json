@@ -16,7 +16,7 @@
   },
   "kind": "SmartCardReaderComponent",
   "metadata": {
-    "id": "smartcard/alcor/9540",
+    "id": "smartcardreader/alcor/9540",
     "name": "Alcor AU9540 smart card reader"
   },
   "sources": {

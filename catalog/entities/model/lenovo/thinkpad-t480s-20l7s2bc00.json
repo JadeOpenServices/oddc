@@ -4,7 +4,7 @@
   "data": {
     "capabilities": {
       "chargeThresholds": true,
-      "embeddedController": "acpi-ec",
+      "embeddedController": "acpi",
       "platformProfiles": false,
       "tabletModeSwitch": false,
       "usb4": false
@@ -103,10 +103,10 @@
             }
           }
         },
-        "smartCard": {
+        "smartCardReader": {
           "primary": {
             "attachment": "internal",
-            "ref": "smartcard/alcor/9540",
+            "ref": "smartcardreader/alcor/9540",
             "usbPort": {
               "connectType": "hardwired",
               "controller": "hardware.usb.controller",
@@ -157,7 +157,7 @@
     },
     "security": {
       "intelMe": {
-        "ref": "security/firmware/lenovo-csme11-flagged-version"
+        "ref": "security/firmware/lenovo-intel-me-flagged-version"
       },
       "thunderboltDma": {
         "ref": "security/thunderbolt/no-kernel-dma-protection"
@@ -195,7 +195,7 @@
     },
     "embeddedController20261220": {
       "observedAt": "2026-12-20",
-      "reason": "On the T480s the embedded controller is ACPI device PNP0C09 (\\_SB_.PCI0.LPCB.EC__), bound to the kernel acpi-ec driver; ThinkPad extras (fan, hotkeys, battery thresholds) come through thinkpad_acpi 0.26 on LEN0268. No cros_ec.",
+      "reason": "Measured on the T480s: /sys/class/chromeos/cros_ec does not exist; the ACPI EC PNP0C09:00 (\\_SB_.PCI0.LPCB.EC__, physical node under the LPC bridge 0000:00:1f.0) is present, so the OS talks to the EC over ACPI. ThinkPad extras (fan, hotkeys, battery thresholds) come through thinkpad_acpi 0.26 on LEN0268.",
       "type": "validation"
     },
     "lenovoFirmwareLvfs": {

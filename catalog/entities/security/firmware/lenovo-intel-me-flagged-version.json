@@ -3,7 +3,7 @@
   "apiVersion": "oddc.openjade.de/v2",
   "kind": "Security",
   "metadata": {
-    "id": "security/firmware/lenovo-csme11-flagged-version",
+    "id": "security/firmware/lenovo-intel-me-flagged-version",
     "name": "Lenovo Intel ME firmware with known flaws"
   },
   "data": {
