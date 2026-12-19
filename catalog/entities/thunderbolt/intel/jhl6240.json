@@ -8,6 +8,7 @@
     "model": {
       "name": "JHL6240 (Alpine Ridge LP)"
     },
+    "presence": "The bridge, the NHI and the USB controller are present from boot, with nothing attached to the USB-C ports.",
     "vendor": {
       "name": "Intel"
     }

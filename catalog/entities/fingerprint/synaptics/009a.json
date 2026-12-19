@@ -13,6 +13,9 @@
         "status": "unsupported"
       }
     },
+    "usbIdentity": {
+      "serial": "per-unit"
+    },
     "vendor": {
       "name": "Synaptics"
     }
@@ -30,6 +33,11 @@
     "t480s20261219": {
       "observedAt": "2026-12-19",
       "reason": "USB 06cb:009a on the T480s, fixed port usb2 9; no kernel or libfprint driver binds it.",
+      "type": "validation"
+    },
+    "usbIdentity20261220": {
+      "observedAt": "2026-12-20",
+      "reason": "The T480s sensor has a 12-character hex USB serial. Two other 06cb:009a units publish theirs (wdes/Synaptics-Metallica-MIS-rs issue 4, https://github.com/wdes/Synaptics-Metallica-MIS-rs/issues/4; and a T480s report in uunicorn/python-validity issues): all three differ. The value itself is not recorded here.",
       "type": "validation"
     }
   }

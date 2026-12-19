@@ -8,6 +8,9 @@
     "model": {
       "name": "USB 3.0 Card Reader"
     },
+    "usbIdentity": {
+      "serial": "placeholder"
+    },
     "vendor": {
       "name": "Realtek"
     }
@@ -21,6 +24,11 @@
     "t480s20261219": {
       "observedAt": "2026-12-19",
       "reason": "USB 0bda:0316 on the T480s, fixed port usb3 3 of the Sunrise Point-LP xHCI, bound to usb-storage.",
+      "type": "validation"
+    },
+    "usbIdentity20261220": {
+      "observedAt": "2026-12-20",
+      "reason": "The T480s reader reports a 17-digit USB serial that is the same string another 0bda:0316 reader shows in a public Windows USBSTOR path (pbatard/rufus issue 2070, https://github.com/pbatard/rufus/issues/2070). Two units with one value: a firmware template, not a per-unit identity. The value itself is not recorded here.",
       "type": "validation"
     }
   }

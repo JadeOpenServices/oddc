@@ -3,9 +3,16 @@
   "apiVersion": "oddc.openjade.de/v2",
   "data": {
     "bus": "hid",
+    "capabilities": {
+      "maxContacts": 10,
+      "multiTouch": true
+    },
     "classification": "touchscreen",
     "deviceId": "2386:432e",
     "driver": "hid-multitouch",
+    "usbIdentity": {
+      "serial": "none"
+    },
     "vendor": {
       "name": "Raydium"
     }
@@ -19,6 +26,11 @@
     "t480s20261219": {
       "observedAt": "2026-12-19",
       "reason": "USB 2386:432e \"Raydium Touch System\" on the T480s, fixed port usb2 10. The USB interface binds usbhid; HID device 0003:2386:432E binds hid-multitouch. Recorded on bus hid, where the driver named here binds, with its usbPort on the model (as the HP Quick Keys are).",
+      "type": "validation"
+    },
+    "t480s20261220": {
+      "observedAt": "2026-12-20",
+      "reason": "evemu-describe on the T480s: ABS_MT_SLOT 0-9 (10 contacts), ABS_MT_POSITION_X 0-1920, ABS_MT_TRACKING_ID present. The USB device descriptor has no serial string; HID feature reports were not probed. Multi-finger tracking is tested by hand in the evidence.",
       "type": "validation"
     }
   }
