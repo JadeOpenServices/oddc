@@ -4,6 +4,7 @@
   lib,
   buildGoModule,
   git,
+  jq,
   makeWrapper,
   qrencode,
   zbar,
@@ -21,6 +22,8 @@ buildGoModule {
       ./schemas
       ./tests/contribute/testdata
       ./tests/oddc/testdata
+      # The CI tests run the pull request rules.
+      ./.github/scripts
       # The update tests take the oddc input from the README.
       ./README.md
     ];
@@ -36,9 +39,11 @@ buildGoModule {
     runHook postCheck
   '';
   # validate --since compares revisions with git; the release notes test
-  # draws QR codes with qrencode and reads them back with zbarimg.
+  # draws QR codes with qrencode and reads them back with zbarimg; the
+  # pull request rules read the GitHub API's answers with jq.
   nativeCheckInputs = [
     git
+    jq
     qrencode
     zbar
   ];
