@@ -9,7 +9,8 @@ Its central rule is:
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before changing catalog data and
 [docs/WORKFLOW.md](docs/WORKFLOW.md) for channels, contribution rules and
-the `oddc` command. [docs/CONTRACT.md](docs/CONTRACT.md) says what
+the `oddc` command. [docs/FIELDS.md](docs/FIELDS.md) defines every entity
+field. [docs/CONTRACT.md](docs/CONTRACT.md) says what
 consumers outside Nix can rely on. [docs/SECURITY.md](docs/SECURITY.md)
 shows how to report a security finding.
 
@@ -81,7 +82,7 @@ Use `oddc explain` to inspect the final owner and override history.
     internal/    the commands by use: system, catalog, contribute, and the
                  cli helpers they share
     tests/       Go tests by package, on a shared fixture of this catalog
-    docs/        workflow, consumer contract, releases, security findings
+    docs/        workflow, field reference, consumer contract, releases, security findings
     tools/       contributor tools (debug, read-only), not part of the package
 
 ## Install

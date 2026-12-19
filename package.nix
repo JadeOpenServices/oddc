@@ -26,6 +26,8 @@ buildGoModule {
       ./.github/scripts
       # The update tests take the oddc input from the README.
       ./README.md
+      # The field tests check that every closed value is documented.
+      ./docs/FIELDS.md
     ];
   };
   vendorHash = null;
