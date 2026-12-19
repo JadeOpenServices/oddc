@@ -1,0 +1,7 @@
+{
+  "$schema": "../../../schemas/entity.schema.json",
+  "apiVersion": "oddc.openjade.de/v2",
+  "data": { "identity": { "dmi": { "systemVendor": "LENOVO" } } },
+  "kind": "Vendor",
+  "metadata": { "id": "vendor/lenovo", "name": "Lenovo" }
+}

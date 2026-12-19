@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../../schemas/entity.schema.json",
+  "apiVersion": "oddc.openjade.de/v2",
+  "data": {
+    "identification": {
+      "linuxCpuInfo": {
+        "cpuFamily": "6",
+        "model": "142",
+        "modelName": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+        "stepping": "10",
+        "vendorId": "GenuineIntel"
+      }
+    },
+    "model": {
+      "name": "Intel Core i7-8550U"
+    },
+    "vendor": {
+      "name": "Intel"
+    }
+  },
+  "kind": "ProcessorComponent",
+  "metadata": {
+    "id": "processor/intel/core-i7-8550u",
+    "name": "Intel Core i7-8550U"
+  },
+  "sources": {
+    "t480s20261219": {
+      "observedAt": "2026-12-19",
+      "reason": "/proc/cpuinfo on the ThinkPad T480s (20L7S2BC00): GenuineIntel family 6 model 142 stepping 10, \"Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz\", 8 threads.",
+      "type": "validation"
+    }
+  }
+}

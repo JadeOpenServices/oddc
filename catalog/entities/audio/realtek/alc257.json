@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../../schemas/entity.schema.json",
+  "apiVersion": "oddc.openjade.de/v2",
+  "data": {
+    "identification": {
+      "hdaVendorId": "10ec:0257"
+    },
+    "model": {
+      "name": "ALC257"
+    },
+    "vendor": {
+      "name": "Realtek"
+    }
+  },
+  "kind": "AudioCodecComponent",
+  "metadata": {
+    "id": "audio/realtek/alc257",
+    "name": "Realtek ALC257"
+  },
+  "sources": {
+    "t480s20261219": {
+      "observedAt": "2026-12-19",
+      "reason": "/proc/asound codec on the T480s: Realtek ALC257, vendor ID 0x10ec0257, subsystem 0x17aa2258, on the Sunrise Point-LP HDA controller (snd_hda_intel).",
+      "type": "validation"
+    }
+  }
+}
