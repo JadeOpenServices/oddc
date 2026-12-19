@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../../schemas/entity.schema.json",
+  "apiVersion": "oddc.openjade.de/v2",
+  "data": {
+    "bus": "pci",
+    "deviceId": "8086:5917",
+    "driver": "i915",
+    "model": {
+      "name": "UHD Graphics 620"
+    },
+    "vendor": {
+      "name": "Intel"
+    }
+  },
+  "kind": "GraphicsComponent",
+  "metadata": {
+    "id": "graphics/intel/uhd-620-5917",
+    "name": "Intel UHD Graphics 620 (Kaby Lake-R GT2)"
+  },
+  "sources": {
+    "t480s20261219": {
+      "observedAt": "2026-12-19",
+      "reason": "PCI 0000:00:02.0 on the T480s: 8086:5917 (Kaby Lake-R GT2, UHD Graphics 620), bound to i915, driving eDP-1.",
+      "type": "validation"
+    }
+  }
+}

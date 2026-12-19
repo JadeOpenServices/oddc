@@ -1,0 +1,192 @@
+{
+  "$schema": "../../../../schemas/entity.schema.json",
+  "apiVersion": "oddc.openjade.de/v2",
+  "data": {
+    "capabilities": {
+      "chargeThresholds": true
+    },
+    "class": {
+      "ref": "class/laptop"
+    },
+    "hardware": {
+      "audio": {
+        "codec": {
+          "ref": "audio/realtek/alc257"
+        },
+        "controller": {
+          "ref": "audio/intel/sunrise-point-lp-hda"
+        }
+      },
+      "camera": {
+        "front": {
+          "attachment": "internal",
+          "ref": "camera/bison/2113",
+          "usbPort": {
+            "connectType": "hardwired",
+            "controller": "hardware.usb.controller",
+            "hub": "usb2",
+            "port": 8
+          }
+        }
+      },
+      "display": {
+        "internal": {
+          "primary": {
+            "connector": "eDP",
+            "ref": "display/auo/103d"
+          }
+        }
+      },
+      "graphics": {
+        "integrated": {
+          "outputs": {
+            "internal": {
+              "connector": "eDP",
+              "display": "hardware.display.internal.primary"
+            }
+          },
+          "ref": "graphics/intel/uhd-620-5917"
+        }
+      },
+      "input": {
+        "touchscreen": {
+          "primary": {
+            "attachment": "internal",
+            "ref": "touchscreen/raydium/432e",
+            "usbPort": {
+              "connectType": "hardwired",
+              "controller": "hardware.usb.controller",
+              "hub": "usb2",
+              "port": 10
+            }
+          }
+        }
+      },
+      "network": {
+        "bluetooth": {
+          "primary": {
+            "attachment": "internal",
+            "ref": "bluetooth/intel/0a2b",
+            "usbPort": {
+              "connectType": "hardwired",
+              "controller": "hardware.usb.controller",
+              "hub": "usb2",
+              "port": 7
+            }
+          }
+        },
+        "wifi": {
+          "primary": {
+            "ref": "wifi/intel/8265"
+          }
+        }
+      },
+      "processor": {
+        "primary": {
+          "ref": "processor/intel/core-i7-8550u"
+        }
+      },
+      "security": {
+        "fingerprint": {
+          "primary": {
+            "attachment": "internal",
+            "ref": "fingerprint/synaptics/009a",
+            "usbPort": {
+              "connectType": "hardwired",
+              "controller": "hardware.usb.controller",
+              "hub": "usb2",
+              "port": 9
+            }
+          }
+        }
+      },
+      "storage": {
+        "cardReader": {
+          "primary": {
+            "attachment": "internal",
+            "ref": "cardreader/realtek/0316",
+            "usbPort": {
+              "connectType": "hardwired",
+              "controller": "hardware.usb.controller",
+              "hub": "usb3",
+              "port": 3
+            }
+          }
+        }
+      },
+      "usb": {
+        "controller": {
+          "attachment": "internal",
+          "ref": "usbcontroller/intel/sunrise-point-lp-xhci"
+        }
+      },
+      "usbC": {
+        "thunderbolt": {
+          "ref": "thunderbolt/intel/jhl6240"
+        }
+      }
+    },
+    "identity": {
+      "dmi": {
+        "boardName": {
+          "20l7s2bc00": "20L7S2BC00"
+        },
+        "productName": {
+          "20l7s2bc00": "20L7S2BC00"
+        },
+        "systemVendor": {
+          "lenovo": "LENOVO"
+        }
+      }
+    },
+    "security": {
+      "thunderboltDma": {
+        "ref": "security/thunderbolt/no-kernel-dma-protection"
+      }
+    },
+    "support": {
+      "lifecycle": {
+        "status": "experimental"
+      },
+      "notes": {
+        "lenovoFirmware": {
+          "summary": "Lenovo publishes BIOS, embedded controller, Intel ME and Thunderbolt firmware for this model on LVFS; fwupdmgr get-updates lists what is newer than the installed firmware."
+        }
+      }
+    },
+    "vendor": {
+      "ref": "vendor/lenovo"
+    }
+  },
+  "kind": "DeviceModel",
+  "metadata": {
+    "id": "model/lenovo/thinkpad-t480s-20l7s2bc00",
+    "name": "Lenovo ThinkPad T480s (20L7S2BC00)"
+  },
+  "sources": {
+    "chargeThresholds20261219": {
+      "observedAt": "2026-12-19",
+      "reason": "thinkpad_acpi exposes charge_control_start_threshold and charge_control_end_threshold on BAT0 (read 0 and 100). Writes not yet tested.",
+      "type": "validation"
+    },
+    "lenovoFirmwareLvfs": {
+      "reference": "LVFS publishes Lenovo firmware for this model: System Firmware com.lenovo.ThinkPadN22ETXXW.firmware (GUID ebfe8df8-dee7-4692-a721-cbcf5095c5cf, 0.1.62 on 2026-12-19), Embedded Controller com.lenovo.ThinkPadN22HT.firmware (0.1.23), Intel ME com.lenovo.ThinkPadN22RN.firmware (184.96.4657), Thunderbolt NVM 20.00; https://fwupd.org/lvfs/devices/com.lenovo.ThinkPadN22ETXXW.firmware. Read with fwupdmgr get-updates on 2026-12-19.",
+      "type": "upstream-data"
+    },
+    "notInCatalog": {
+      "observedAt": "2026-12-19",
+      "reason": "Present but without an entity kind in ODDC: Intel I219-V Ethernet 8086:15d8 (e1000e), Intel XMM7360 LTE modem 8086:7360 (iosm), Alcor AU9540 smart card reader 058f:9540 (CCID, no kernel driver), Elan PS/2 touchpad and TrackPoint, ThinkPad keyboard (AT). The NVMe SSD is a replaceable part and not recorded.",
+      "type": "validation"
+    },
+    "thunderboltDma20261219": {
+      "observedAt": "2026-12-19",
+      "reason": "Measured on the T480s (BIOS N22ET83W 1.60, kernel 7.2.11, JHL6240) with Thunderbolt NVM 14.0 and again after the LVFS update to NVM 20.0: domain0 security=user, iommu_dma_protection=0; no iommu option on the command line; CONFIG_INTEL_IOMMU_DEFAULT_ON unset; /sys/class/iommu empty. The ACPI DMAR table exists (168 bytes, root-only); its flags byte is 0x01: INTR_REMAP set, DMA_CTRL_PLATFORM_OPT_IN not set. BIOS settings read through thinklmi: VTdFeature=Enable, ThunderboltBIOSAssistMode=Disable, PreBootForThunderboltDevice=Disable; there is no Kernel DMA Protection setting. So VT-d is on and only the firmware opt-in is missing, and no BIOS setting changes that. fwupd 2.1.4 HSI agrees: IOMMU not found, pre-boot DMA protection disabled.",
+      "type": "validation"
+    },
+    "usbPorts20261219": {
+      "observedAt": "2026-12-19",
+      "reason": "On the T480s (BIOS N22ET83W 1.60) the camera, fingerprint reader, touchscreen, Bluetooth and SD card reader sit on fixed ports of the Sunrise Point-LP xHCI (usb2 ports 7-10, usb3 port 3; sysfs removable=fixed). ACPI connect_type reads `not used` on all five ports. They are recorded as hardwired; a port with a fixed internal device counts as hardwired.",
+      "type": "validation"
+    }
+  }
+}

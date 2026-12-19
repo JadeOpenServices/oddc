@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../../schemas/entity.schema.json",
+  "apiVersion": "oddc.openjade.de/v2",
+  "data": {
+    "bus": "hid",
+    "classification": "touchscreen",
+    "deviceId": "2386:432e",
+    "driver": "hid-multitouch",
+    "vendor": {
+      "name": "Raydium"
+    }
+  },
+  "kind": "TouchscreenComponent",
+  "metadata": {
+    "id": "touchscreen/raydium/432e",
+    "name": "Raydium Touch System 2386:432E"
+  },
+  "sources": {
+    "t480s20261219": {
+      "observedAt": "2026-12-19",
+      "reason": "USB 2386:432e \"Raydium Touch System\" on the T480s, fixed port usb2 10. The USB interface binds usbhid; HID device 0003:2386:432E binds hid-multitouch. Recorded on bus hid, where the driver named here binds, with its usbPort on the model (as the HP Quick Keys are).",
+      "type": "validation"
+    }
+  }
+}

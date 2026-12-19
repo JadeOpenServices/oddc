@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../../schemas/entity.schema.json",
+  "apiVersion": "oddc.openjade.de/v2",
+  "data": {
+    "bus": "usb",
+    "deviceId": "5986:2113",
+    "driver": "uvcvideo",
+    "streams": {
+      "color": {
+        "name": "Integrated Camera"
+      }
+    },
+    "vendor": {
+      "name": "SunplusIT (Bison Electronics)"
+    }
+  },
+  "kind": "CameraComponent",
+  "metadata": {
+    "id": "camera/bison/2113",
+    "name": "Integrated Camera (SunplusIT 5986:2113)"
+  },
+  "sources": {
+    "t480s20261219": {
+      "observedAt": "2026-12-19",
+      "reason": "USB 5986:2113 \"Integrated Camera\" on the T480s, fixed port usb2 8 of the Sunrise Point-LP xHCI, bound to uvcvideo.",
+      "type": "validation"
+    }
+  }
+}

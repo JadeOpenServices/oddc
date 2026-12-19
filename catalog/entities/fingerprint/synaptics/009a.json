@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../schemas/entity.schema.json",
+  "apiVersion": "oddc.openjade.de/v2",
+  "data": {
+    "bus": "usb",
+    "deviceId": "06cb:009a",
+    "model": {
+      "name": "Metallica MIS Touch"
+    },
+    "support": {
+      "linux": {
+        "reason": "no libfprint driver; libfprint lists 06cb:009a as a known unsupported device. The out-of-tree python-validity project targets it, but it is not part of libfprint.",
+        "status": "unsupported"
+      }
+    },
+    "vendor": {
+      "name": "Synaptics"
+    }
+  },
+  "kind": "FingerprintComponent",
+  "metadata": {
+    "id": "fingerprint/synaptics/009a",
+    "name": "Synaptics Metallica MIS Touch Fingerprint Reader"
+  },
+  "sources": {
+    "libfprint": {
+      "reference": "libfprint 1.94.10, 60-autosuspend-libfprint-2.hwdb, section 'Known unsupported devices': usb:v06CBp009A",
+      "type": "upstream-hwdb"
+    },
+    "t480s20261219": {
+      "observedAt": "2026-12-19",
+      "reason": "USB 06cb:009a on the T480s, fixed port usb2 9; no kernel or libfprint driver binds it.",
+      "type": "validation"
+    }
+  }
+}
