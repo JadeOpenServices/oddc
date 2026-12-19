@@ -3,6 +3,7 @@
 package oddc_test
 
 import (
+	"encoding/json"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -108,5 +109,39 @@ func TestBrokenCatalogEvidenceDriverForOtherComponent(t *testing.T) {
 		}
 
 		expectRefused(t, root, path+" with drivers for "+other)
+	}
+}
+
+// Evidence is named for the day it records, as oddc evidence record names
+// it. Anything else in the name is refused: a "?" or "#" would change the
+// URL the pull request rules read the record from, and another day would
+// not be the record's own.
+func TestBrokenCatalogEvidenceName(t *testing.T) {
+	for _, path := range evidenceFiles(t) {
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var record struct {
+			ObservedAt string `json:"observedAt"`
+		}
+		if err := json.Unmarshal(data, &record); err != nil {
+			t.Fatal(err)
+		}
+
+		for _, name := range []string{
+			record.ObservedAt + ".json?ref=staging&x=.json",
+			record.ObservedAt + ".json#.json",
+			"r.json",
+			"1999-01-01.json",
+			record.ObservedAt + "-x.json",
+		} {
+			root := copyCatalog(t)
+			if err := os.Rename(filepath.Join(root, path), filepath.Join(root, filepath.Dir(path), name)); err != nil {
+				t.Fatal(err)
+			}
+
+			expectRefused(t, root, path+" named "+name)
+		}
 	}
 }
