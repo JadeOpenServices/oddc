@@ -79,9 +79,19 @@
             }
           }
         },
+        "ethernet": {
+          "primary": {
+            "ref": "ethernet/intel/i219-v-15d8"
+          }
+        },
         "wifi": {
           "primary": {
             "ref": "wifi/intel/8265"
+          }
+        },
+        "wwan": {
+          "primary": {
+            "ref": "wwan/intel/xmm7360"
           }
         }
       },
@@ -204,7 +214,7 @@
     },
     "notInCatalog": {
       "observedAt": "2026-12-19",
-      "reason": "Present but without an entity kind in ODDC: Intel I219-V Ethernet 8086:15d8 (e1000e), Intel XMM7360 LTE modem 8086:7360 (iosm), Elan PS/2 touchpad and TrackPoint, ThinkPad keyboard (AT). The NVMe SSD is a replaceable part and not recorded.",
+      "reason": "Present but without an entity kind in ODDC: Elan PS/2 touchpad and TrackPoint, ThinkPad keyboard (AT). The NVMe SSD is a replaceable part and not recorded.",
       "type": "validation"
     },
     "thunderboltDma20261219": {
