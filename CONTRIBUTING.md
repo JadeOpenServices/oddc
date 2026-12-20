@@ -230,6 +230,9 @@ Example:
       }
     }
 
+Which directory and place each kind takes, and what each field in `data`
+means, is in [docs/FIELDS.md](docs/FIELDS.md).
+
 The processor definition belongs to the processor entity.
 
 The device model only says that this machine contains that processor.
@@ -763,6 +766,10 @@ Nix exposes hierarchical attribute paths:
     oddc.resolved.policy.thermal.fanControl.thermalEnterC
 
 Prefer meaningful names over abbreviations.
+
+Look a field up in [docs/FIELDS.md](docs/FIELDS.md) before you add it, and
+add a row there when it is new. Fields with a closed set of values are
+checked by `oddc validate`.
 
 ---
 

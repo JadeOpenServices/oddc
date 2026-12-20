@@ -19,7 +19,9 @@ know instead of guessing.
 An entity ID is lowercase kebab-case segments separated by `/`, such as
 `model/framework/laptop-13-amd-ryzen-7040`. Validation refuses any other
 form. The ID is the entity's address: it lives in
-`catalog/entities/<id>.json` and nowhere else.
+`catalog/entities/<id>.json` and nowhere else. An evidence record lives
+in `evidence/<model id>/<observedAt>.json`, or `<observedAt>-2.json` and
+on for later records of the same day, and nowhere else.
 
 Once an ID is on `stable` it keeps naming the same hardware and is never
 reused for something else. Renaming or removing an ID is a breaking change.
