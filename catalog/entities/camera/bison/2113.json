@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../schemas/entity.schema.json",
+  "apiVersion": "oddc.openjade.de/v2",
+  "data": {
+    "bus": "usb",
+    "deviceId": "5986:2113",
+    "driver": "uvcvideo",
+    "streams": {
+      "color": {
+        "name": "Integrated Camera"
+      }
+    },
+    "usbIdentity": {
+      "serial": "none"
+    },
+    "vendor": {
+      "name": "SunplusIT (Bison Electronics)"
+    }
+  },
+  "kind": "CameraComponent",
+  "metadata": {
+    "id": "camera/bison/2113",
+    "name": "Integrated Camera (SunplusIT 5986:2113)"
+  },
+  "sources": {
+    "t480s20261219": {
+      "observedAt": "2026-12-19",
+      "reason": "USB 5986:2113 \"Integrated Camera\" on the T480s, fixed port usb2 8 of the Sunrise Point-LP xHCI, bound to uvcvideo.",
+      "type": "validation"
+    },
+    "t480s20261220": {
+      "observedAt": "2026-12-20",
+      "reason": "On the T480s the camera has one sensor: V4L2 video0 offers 1280x720, 320x240 and 320x180 at 30 fps; video1 is its metadata node. No infrared node. Its USB device descriptor has no serial string.",
+      "type": "validation"
+    }
+  }
+}

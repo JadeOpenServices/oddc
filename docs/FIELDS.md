@@ -34,6 +34,7 @@ model places it.
 | CameraComponent | `camera/` | `hardware.camera.front`, `.rear` |
 | CardReaderComponent | `cardreader/` | `hardware.storage.cardReader.primary` |
 | DisplayComponent | `display/` | `hardware.display.internal.primary` |
+| EthernetComponent | `ethernet/` | `hardware.network.ethernet.primary` |
 | FingerprintComponent | `fingerprint/` | `hardware.security.fingerprint.primary` |
 | GraphicsComponent | `graphics/` | `hardware.graphics.integrated`, `.discrete` |
 | KeyboardComponent | `keyboard/` | `hardware.input.keyboard.primary` |
@@ -41,11 +42,13 @@ model places it.
 | ProcessorComponent | `processor/` | `hardware.processor.primary` |
 | QuickKeysComponent | `quickkeys/` | `hardware.input.quickKeys.primary` |
 | SensorHubComponent | `sensorhub/` | `hardware.sensors.hub` |
+| SmartCardReaderComponent | `smartcardreader/` | `hardware.security.smartCardReader.primary` |
 | ThunderboltComponent | `thunderbolt/` | `hardware.usbC.thunderbolt` |
 | TouchpadComponent | `touchpad/` | `hardware.input.touchpad.primary` |
 | TouchscreenComponent | `touchscreen/` | `hardware.input.touchscreen.primary` |
 | UsbControllerComponent | `usbcontroller/` | `hardware.usb.controller` |
 | WifiComponent | `wifi/` | `hardware.network.wifi.primary` |
+| WwanComponent | `wwan/` | `hardware.network.wwan.primary` |
 | Security | `security/` | `security.<name>` ([SECURITY.md](SECURITY.md)) |
 
 DeviceClass (`class/`), DeviceFamily (`family/`), DeviceModel (`model/`),

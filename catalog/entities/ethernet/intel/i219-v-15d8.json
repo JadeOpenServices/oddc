@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../../schemas/entity.schema.json",
+  "apiVersion": "oddc.openjade.de/v2",
+  "data": {
+    "bus": "pci",
+    "deviceId": "8086:15d8",
+    "driver": "e1000e",
+    "model": {
+      "name": "Ethernet Connection (4) I219-V"
+    },
+    "vendor": {
+      "name": "Intel"
+    }
+  },
+  "kind": "EthernetComponent",
+  "metadata": {
+    "id": "ethernet/intel/i219-v-15d8",
+    "name": "Intel Ethernet Connection (4) I219-V"
+  },
+  "sources": {
+    "t480s20261220": {
+      "type": "validation",
+      "observedAt": "2026-12-20",
+      "reason": "Measured on the T480s: PCI 8086:15d8 rev 21 (subsystem 17aa:2258) at 0000:00:1f.6, bound to e1000e (kernel 7.2.11, NVM 0.1-4), interface enp0s31f6 with link modes 10/100/1000baseT. No cable was plugged, so no link was tested."
+    }
+  }
+}

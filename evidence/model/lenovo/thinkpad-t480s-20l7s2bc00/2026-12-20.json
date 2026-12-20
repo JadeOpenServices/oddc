@@ -1,0 +1,74 @@
+{
+  "$schema": "../../../../schemas/evidence.schema.json",
+  "schemaVersion": "2.0.0",
+  "id": "thinkpad-t480s-20l7s2bc00-2026-12-20",
+  "deviceId": "model/lenovo/thinkpad-t480s-20l7s2bc00",
+  "observedAt": "2026-12-20",
+  "status": "hardware-validated",
+  "environment": {
+    "bios": "N22ET83W (1.60 )",
+    "kernel": "7.2.11",
+    "oddc": "0c6cbcde717050c8344594516de6296a5e4c64ca",
+    "os": "NixOS 26.05"
+  },
+  "results": {
+    "capabilities.chargeThresholds": "pass",
+    "capabilities.embeddedController": "pass",
+    "capabilities.platformProfiles": "not-exposed",
+    "capabilities.tabletModeSwitch": "not-exposed",
+    "capabilities.usb4": "not-exposed",
+    "hardware.audio.controller": "pass",
+    "hardware.camera.front": "pass",
+    "hardware.display.internal.primary": "pass",
+    "hardware.graphics.integrated": "pass",
+    "hardware.input.touchscreen.primary": "pass",
+    "hardware.network.bluetooth.primary": "pass",
+    "hardware.network.ethernet.primary": "pass",
+    "hardware.network.wifi.primary": "pass",
+    "hardware.network.wwan.primary": "unsupported",
+    "hardware.security.fingerprint.primary": "unsupported",
+    "hardware.security.smartCardReader.primary": "unsupported",
+    "hardware.storage.cardReader.primary": "pass",
+    "hardware.usb.controller": "pass",
+    "hardware.usbC.thunderbolt": "pass",
+    "identity": "pass",
+    "security.intelMe": "confirmed",
+    "security.thunderboltDma": "confirmed"
+  },
+  "drivers": {
+    "audio/intel/sunrise-point-lp-hda": [
+      "snd_hda_intel"
+    ],
+    "bluetooth/intel/0a2b": [
+      "btusb"
+    ],
+    "camera/bison/2113": [
+      "uvcvideo"
+    ],
+    "cardreader/realtek/0316": [
+      "usb-storage"
+    ],
+    "ethernet/intel/i219-v-15d8": [
+      "e1000e"
+    ],
+    "graphics/intel/uhd-620-5917": [
+      "i915"
+    ],
+    "thunderbolt/intel/jhl6240": [
+      "xhci_hcd"
+    ],
+    "touchscreen/raydium/432e": [
+      "hid-multitouch"
+    ],
+    "usbcontroller/intel/sunrise-point-lp-xhci": [
+      "xhci_hcd"
+    ],
+    "wifi/intel/8265": [
+      "iwlwifi"
+    ],
+    "wwan/intel/xmm7360": [
+      "iosm"
+    ]
+  },
+  "closure": "sha256:936da4906fff8bf1be4842d2c5611f669b098d6783795295df934f3343c7bafb"
+}

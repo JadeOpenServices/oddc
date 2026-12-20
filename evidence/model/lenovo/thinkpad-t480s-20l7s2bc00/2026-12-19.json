@@ -1,0 +1,45 @@
+{
+  "$schema": "../../../../schemas/evidence.schema.json",
+  "schemaVersion": "2.0.0",
+  "id": "thinkpad-t480s-20l7s2bc00-2026-12-19",
+  "deviceId": "model/lenovo/thinkpad-t480s-20l7s2bc00",
+  "observedAt": "2026-12-19",
+  "status": "detected",
+  "environment": {
+    "bios": "N22ET83W (1.60 )",
+    "kernel": "7.2.11",
+    "os": "NixOS 26.05"
+  },
+  "results": {
+    "identity": "pass"
+  },
+  "drivers": {
+    "audio/intel/sunrise-point-lp-hda": [
+      "snd_hda_intel"
+    ],
+    "bluetooth/intel/0a2b": [
+      "btusb"
+    ],
+    "camera/bison/2113": [
+      "uvcvideo"
+    ],
+    "cardreader/realtek/0316": [
+      "usb-storage"
+    ],
+    "graphics/intel/uhd-620-5917": [
+      "i915"
+    ],
+    "thunderbolt/intel/jhl6240": [
+      "xhci_hcd"
+    ],
+    "touchscreen/raydium/432e": [
+      "hid-multitouch"
+    ],
+    "usbcontroller/intel/sunrise-point-lp-xhci": [
+      "xhci_hcd"
+    ],
+    "wifi/intel/8265": [
+      "iwlwifi"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../schemas/entity.schema.json",
+  "apiVersion": "oddc.openjade.de/v2",
+  "data": {
+    "bus": "pci",
+    "deviceId": "8086:7360",
+    "driver": "iosm",
+    "model": {
+      "name": "XMM7360 LTE-Advanced (Fibocom L850-GL)"
+    },
+    "support": {
+      "linux": {
+        "status": "unsupported",
+        "reason": "the kernel iosm driver binds and the AT port answers, but the radio stays off (+CFUN: 4) until an FCC unlock over the xmmrpc port; ModemManager 1.24.2 has no FCC unlock for 8086:7360, so there is no mobile data. The modem also loses its state across S3 suspend."
+      }
+    },
+    "vendor": {
+      "name": "Intel"
+    }
+  },
+  "kind": "WwanComponent",
+  "metadata": {
+    "id": "wwan/intel/xmm7360",
+    "name": "Intel XMM7360 LTE modem (Fibocom L850-GL)"
+  },
+  "sources": {
+    "t480s20261220": {
+      "type": "validation",
+      "observedAt": "2026-12-20",
+      "reason": "Measured on the T480s, kernel iosm: PCI 8086:7360 (subsystem 8086:0020) at 0000:02:00.0, ports wwan0at0, wwan0at1, wwan0xmmrpc0 and net wwan0. After S3 deep suspend (01:26-13:43) port opens failed with 'PORT open refused, phase A-CD_READY' and msg timeouts; a PCI remove/rescan alone did not bring the ports back, an rfkill wwan block/unblock with driver rebind did. Read-only AT on wwan0at1: +CGMI Fibocom, +CGMR 18500.5001.00.05.27.30, +CFUN: 4,0, +CPIN? ERROR, +CSQ: 99,99, +COPS: 2. No SIM test."
+    },
+    "modemmanager": {
+      "type": "upstream-data",
+      "reference": "ModemManager 1.24.2 (nixpkgs) ships the intel/fibocom plugins and xmmrpc port probing, but its fcc-unlock.available.d has no 8086:7360 entry. ArchWiki 'Intel XMM 7360' (https://wiki.archlinux.org/title/Xmm7360-pci): the FCC unlock script 8086:7360 is in newer ModemManager, needs xxd, can race the daemon on wwan0xmmrpc0 (ModemManager issue 1028), and the modem loses power and unlock in S3. github.com/sbtasm-cmd/xmm7360-lte: after unlock, network registration still needs a protocol-stack power-on patch to ModemManager. Read on 2026-12-20."
+    }
+  }
+}

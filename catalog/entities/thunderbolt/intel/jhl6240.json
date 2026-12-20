@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schemas/entity.schema.json",
+  "apiVersion": "oddc.openjade.de/v2",
+  "data": {
+    "bus": "pci",
+    "deviceId": "8086:15c1",
+    "driver": "xhci_hcd",
+    "model": {
+      "name": "JHL6240 (Alpine Ridge LP)"
+    },
+    "presence": "The bridge, the NHI and the USB controller are present from boot, with nothing attached to the USB-C ports.",
+    "vendor": {
+      "name": "Intel"
+    }
+  },
+  "kind": "ThunderboltComponent",
+  "metadata": {
+    "id": "thunderbolt/intel/jhl6240",
+    "name": "Intel JHL6240 Thunderbolt 3 USB controller"
+  },
+  "sources": {
+    "t480s20261219": {
+      "observedAt": "2026-12-19",
+      "reason": "On the T480s the JHL6240 (Alpine Ridge LP) shows the bridge 8086:15c0, NHI 8086:15bf (thunderbolt) and USB controller 8086:15c1 (xhci_hcd), present without a device attached.",
+      "type": "validation"
+    }
+  }
+}

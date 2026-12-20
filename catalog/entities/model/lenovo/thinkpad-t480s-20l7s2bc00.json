@@ -1,0 +1,236 @@
+{
+  "$schema": "../../../../schemas/entity.schema.json",
+  "apiVersion": "oddc.openjade.de/v2",
+  "data": {
+    "capabilities": {
+      "chargeThresholds": true,
+      "embeddedController": "acpi",
+      "platformProfiles": false,
+      "tabletModeSwitch": false,
+      "usb4": false
+    },
+    "class": {
+      "ref": "class/laptop"
+    },
+    "hardware": {
+      "audio": {
+        "codec": {
+          "ref": "audio/realtek/alc257"
+        },
+        "controller": {
+          "ref": "audio/intel/sunrise-point-lp-hda"
+        }
+      },
+      "camera": {
+        "front": {
+          "attachment": "internal",
+          "ref": "camera/bison/2113",
+          "usbPort": {
+            "connectType": "hardwired",
+            "controller": "hardware.usb.controller",
+            "hub": "usb2",
+            "port": 8
+          }
+        }
+      },
+      "display": {
+        "internal": {
+          "primary": {
+            "connector": "eDP",
+            "ref": "display/auo/103d"
+          }
+        }
+      },
+      "graphics": {
+        "integrated": {
+          "outputs": {
+            "internal": {
+              "connector": "eDP",
+              "display": "hardware.display.internal.primary"
+            }
+          },
+          "ref": "graphics/intel/uhd-620-5917"
+        }
+      },
+      "input": {
+        "touchscreen": {
+          "primary": {
+            "attachment": "internal",
+            "ref": "touchscreen/raydium/432e",
+            "usbPort": {
+              "connectType": "hardwired",
+              "controller": "hardware.usb.controller",
+              "hub": "usb2",
+              "port": 10
+            }
+          }
+        }
+      },
+      "network": {
+        "bluetooth": {
+          "primary": {
+            "attachment": "internal",
+            "ref": "bluetooth/intel/0a2b",
+            "usbPort": {
+              "connectType": "hardwired",
+              "controller": "hardware.usb.controller",
+              "hub": "usb2",
+              "port": 7
+            }
+          }
+        },
+        "ethernet": {
+          "primary": {
+            "ref": "ethernet/intel/i219-v-15d8"
+          }
+        },
+        "wifi": {
+          "primary": {
+            "ref": "wifi/intel/8265"
+          }
+        },
+        "wwan": {
+          "primary": {
+            "ref": "wwan/intel/xmm7360"
+          }
+        }
+      },
+      "processor": {
+        "primary": {
+          "ref": "processor/intel/core-i7-8550u"
+        }
+      },
+      "security": {
+        "fingerprint": {
+          "primary": {
+            "attachment": "internal",
+            "ref": "fingerprint/synaptics/009a",
+            "usbPort": {
+              "connectType": "hardwired",
+              "controller": "hardware.usb.controller",
+              "hub": "usb2",
+              "port": 9
+            }
+          }
+        },
+        "smartCardReader": {
+          "primary": {
+            "attachment": "internal",
+            "ref": "smartcardreader/alcor/9540",
+            "usbPort": {
+              "connectType": "hardwired",
+              "controller": "hardware.usb.controller",
+              "hub": "usb2",
+              "port": 3
+            }
+          }
+        }
+      },
+      "storage": {
+        "cardReader": {
+          "primary": {
+            "attachment": "internal",
+            "ref": "cardreader/realtek/0316",
+            "usbPort": {
+              "connectType": "hardwired",
+              "controller": "hardware.usb.controller",
+              "hub": "usb3",
+              "port": 3
+            }
+          }
+        }
+      },
+      "usb": {
+        "controller": {
+          "attachment": "internal",
+          "ref": "usbcontroller/intel/sunrise-point-lp-xhci"
+        }
+      },
+      "usbC": {
+        "thunderbolt": {
+          "ref": "thunderbolt/intel/jhl6240"
+        }
+      }
+    },
+    "identity": {
+      "dmi": {
+        "boardName": {
+          "20l7s2bc00": "20L7S2BC00"
+        },
+        "productName": {
+          "20l7s2bc00": "20L7S2BC00"
+        },
+        "systemVendor": {
+          "lenovo": "LENOVO"
+        }
+      }
+    },
+    "security": {
+      "intelMe": {
+        "ref": "security/firmware/lenovo-intel-me-flagged-version"
+      },
+      "thunderboltDma": {
+        "ref": "security/thunderbolt/no-kernel-dma-protection"
+      }
+    },
+    "support": {
+      "lifecycle": {
+        "status": "experimental"
+      },
+      "notes": {
+        "lenovoFirmware": {
+          "summary": "Lenovo publishes BIOS, embedded controller, Intel ME and Thunderbolt firmware for this model on LVFS; fwupdmgr get-updates lists what is newer than the installed firmware."
+        }
+      }
+    },
+    "vendor": {
+      "ref": "vendor/lenovo"
+    }
+  },
+  "kind": "DeviceModel",
+  "metadata": {
+    "id": "model/lenovo/thinkpad-t480s-20l7s2bc00",
+    "name": "Lenovo ThinkPad T480s (20L7S2BC00)"
+  },
+  "sources": {
+    "capabilities20261220": {
+      "observedAt": "2026-12-20",
+      "reason": "On the T480s: no input device reports SW_TABLET_MODE (a clamshell, no tablet mode); /sys/firmware/acpi/platform_profile is absent (thinkpad_acpi offers no platform profiles on this firmware); the Thunderbolt host router 0-0 reports generation 3 (Thunderbolt 3, not USB4). Sleep: /sys/power/mem_sleep defaults to deep, so no mem_sleep parameter is needed.",
+      "type": "validation"
+    },
+    "chargeThresholds20261219": {
+      "observedAt": "2026-12-19",
+      "reason": "thinkpad_acpi exposes charge_control_start_threshold and charge_control_end_threshold on BAT0 (read 0 and 100). Writes not yet tested.",
+      "type": "validation"
+    },
+    "embeddedController20261220": {
+      "observedAt": "2026-12-20",
+      "reason": "Measured on the T480s: /sys/class/chromeos/cros_ec does not exist; the ACPI EC PNP0C09:00 (\\_SB_.PCI0.LPCB.EC__, physical node under the LPC bridge 0000:00:1f.0) is present, so the OS talks to the EC over ACPI. ThinkPad extras (fan, hotkeys, battery thresholds) come through thinkpad_acpi 0.26 on LEN0268.",
+      "type": "validation"
+    },
+    "lenovoFirmwareLvfs": {
+      "reference": "LVFS publishes Lenovo firmware for this model: System Firmware com.lenovo.ThinkPadN22ETXXW.firmware (GUID ebfe8df8-dee7-4692-a721-cbcf5095c5cf, 0.1.62 on 2026-12-19), Embedded Controller com.lenovo.ThinkPadN22HT.firmware (0.1.23), Intel ME com.lenovo.ThinkPadN22RN.firmware (184.96.4657), Thunderbolt NVM 20.00; https://fwupd.org/lvfs/devices/com.lenovo.ThinkPadN22ETXXW.firmware. Read with fwupdmgr get-updates on 2026-12-19.",
+      "type": "upstream-data"
+    },
+    "notInCatalog": {
+      "observedAt": "2026-12-19",
+      "reason": "Present but without an entity kind in ODDC: Elan PS/2 touchpad and TrackPoint, ThinkPad keyboard (AT). The NVMe SSD is a replaceable part and not recorded.",
+      "type": "validation"
+    },
+    "thunderboltDma20261219": {
+      "observedAt": "2026-12-19",
+      "reason": "Measured on the T480s (BIOS N22ET83W 1.60, kernel 7.2.11, JHL6240) with Thunderbolt NVM 14.0 and again after the LVFS update to NVM 20.0: domain0 security=user, iommu_dma_protection=0; no iommu option on the command line; CONFIG_INTEL_IOMMU_DEFAULT_ON unset; /sys/class/iommu empty. The ACPI DMAR table exists (168 bytes, root-only); its flags byte is 0x01: INTR_REMAP set, DMA_CTRL_PLATFORM_OPT_IN not set. BIOS settings read through thinklmi: VTdFeature=Enable, ThunderboltBIOSAssistMode=Disable, PreBootForThunderboltDevice=Disable; there is no Kernel DMA Protection setting. So VT-d is on and only the firmware opt-in is missing, and no BIOS setting changes that. fwupd 2.1.4 HSI agrees: IOMMU not found, pre-boot DMA protection disabled.",
+      "type": "validation"
+    },
+    "usbPorts20261219": {
+      "observedAt": "2026-12-19",
+      "reason": "On the T480s (BIOS N22ET83W 1.60) six built-in devices sit on fixed ports of the Sunrise Point-LP xHCI (sysfs removable=fixed): smart card reader usb2 port 3, Bluetooth usb2 port 7, camera usb2 port 8, fingerprint reader usb2 port 9, touchscreen usb2 port 10, SD card reader usb3 port 3. ACPI connect_type reads `not used` on all six ports. They are recorded as hardwired; a port with a fixed internal device counts as hardwired. The smart card reader was added on 2026-12-20.",
+      "type": "validation"
+    },
+    "thermal": {
+      "observedAt": "2026-12-20",
+      "type": "validation",
+      "reason": "Measured on the machine under 8x stress-ng matrixprod for 300 s on AC. Without a DPTF daemon the firmware sets the MMIO RAPL PL1 to 15 W (28 s window, MSR PL1/PL2 44 W) and the EC drives the fan on its own curve: package 69 C average (73 C max) at about 13 W and 2.3 GHz, fan about 3500 rpm, after a 20 s burst to 81 C at 23 W. With thermald 2.5.11 --adaptive the firmware PPCC table (TCPU PL1 4.5-44 W) let it raise the MMIO PL1 to 44 W and the MSR PL1 to 200 W, and the empty PSVT gave it nothing to hold the package back with: 93 C average (98 C max, at TjMax) at about 22 W and 2.8 GHz, fan about 4200 rpm, with the package thermal throttle count rising by about 11500 against 835. The firmware already enforces its limits, so no thermal daemon; fan control stays with the EC."
+    }
+  }
+}
