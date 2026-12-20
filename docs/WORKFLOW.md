@@ -41,6 +41,10 @@ How ODDC reaches a machine, how people use it, and how changes get in.
   The verify branch then merges into `staging` by pull request. CI fails
   any pull request into `staging` unless every model whose closure it
   changes is `verified`: `oddc status --since origin/staging`.
+- A verify branch goes once it is done: when its pull request into
+  `staging` is merged, or when the model pull request that opened it
+  closes unmerged and the branch holds no commit and no other pull
+  request.
 - `staging` only takes reviewed changes that pass CI.
 - A maintainer promotes `staging` to `stable` once its changes are tested.
   Untested or short-lived changes never reach `stable`: CI fails a promotion
@@ -66,6 +70,10 @@ Anyone may open a pull request. Only maintainers merge.
 - **New contributors wait.** Until a contributor's first pull request is
   merged, they cannot open another. A good first pull request is how
   maintainers find new collaborators.
+- **One model in verification per contributor.** A pull request that
+  needs a new verify branch fails while a verify branch the contributor's
+  earlier pull request went to still holds commits not merged into
+  `staging`. Maintainers and collaborators are exempt.
 - **Only maintainers and collaborators verify.** Anyone may add
   `documented` or `detected` evidence; `runtime-verified` and
   `hardware-validated` evidence comes only from maintainers and repository
@@ -73,8 +81,11 @@ Anyone may open a pull request. Only maintainers merge.
   is what counts, so members may keep their organisation membership private.
 - A bot enforces these rules on every pull request and explains any
   rejection in a comment: `.github/workflows/pr-rules.yml`. A pull request
-  with a second device or passing evidence from anyone else fails its
-  check; a second open one is closed.
+  with a second device, a second model in verification or passing
+  evidence from anyone else fails its check; a second open one is closed.
+  The bot reads the pull request through the GitHub API and never runs
+  its code; it reads an evidence record only by a plain name (letters,
+  digits, `.`, `_`, `-`).
 - Code (Nix modules, Go) gets stricter review than catalog data: it runs as
   root on every matching machine.
 
