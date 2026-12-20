@@ -7,6 +7,12 @@
     "model": {
       "name": "AU9540"
     },
+    "support": {
+      "linux": {
+        "status": "unsupported",
+        "reason": "the CCID driver lists 058f:9540 as unsupported: the reader (or the BIOS) powers the card off without the driver asking (Launchpad #1307109). pcscd with ccid 1.7.1 finds the reader and its empty slot; a card was not powered or read on this machine."
+      }
+    },
     "usbIdentity": {
       "serial": "none"
     },
@@ -24,6 +30,15 @@
       "observedAt": "2026-12-20",
       "reason": "USB 058f:9540 \"EMV Smartcard Reader\" on the T480s, fixed port usb2 3 of the Sunrise Point-LP xHCI (sysfs removable=fixed). A CCID device: no kernel driver binds it; user space (pcscd with the ccid driver) talks to it. Its USB device descriptor has no serial string.",
       "type": "validation"
+    },
+    "ccidUnsupported": {
+      "type": "upstream-data",
+      "reference": "CCID driver reader list, section unsupported: Alcor Micro AU9540 058F:9540, bcdCCID 1.10, 'the reader (or the BIOS?) decides to power off the card without intervention of the CCID driver', https://ccid.apdu.fr/ccid/unsupported.html; Launchpad bug 1307109 'Alcor Micro AU9540 keeps powering down when card is present'. Read on 2026-12-20."
+    },
+    "pcscdT480s20261220": {
+      "type": "validation",
+      "observedAt": "2026-12-20",
+      "reason": "pcscd from pcsclite 2.4.1 with ccid 1.7.1 on the T480s: pcsc_scan lists 'Alcor Micro AU9540 00 00', card state 'Card removed'. No chip card was available, so card power-up and reading were not tested; the owner decided to mark the reader unsupported rather than record an untested pass."
     }
   }
 }
